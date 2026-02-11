@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<!-- Romantic Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9ecf, #ff4d6d, #ff85a1);
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 50px 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        max-width: 400px;
+        position: relative;
+        animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3rem;
+        color: #d90429;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.1rem;
+        color: #444;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        border-radius: 30px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .yes {
+        background: #d90429;
+        color: white;
+    }
+
+    .yes:hover {
+        background: #a6031f;
+        transform: scale(1.05);
+    }
+
+    .no {
+        background: #ffccd5;
+        color: #d90429;
+    }
+
+    .no:hover {
+        transform: translateX(10px);
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: rgba(255, 0, 80, 0.4);
+        font-size: 20px;
+        animation: float 6s infinite linear;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-800px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Will You Be My Valentine?</h1>
+    <p>You make my world brighter, softer, and infinitely sweeter. 💕</p>
+    <div class="buttons">
+        <button class="yes" onclick="alert('You just made my day ❤️')">Yes</button>
+        <button class="no">Maybe...</button>
+    </div>
+</div>
+
+<!-- Floating Hearts -->
+<script>
+    for(let i = 0; i < 20; i++){
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        heart.style.fontSize = (10 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>
